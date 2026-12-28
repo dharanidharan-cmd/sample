@@ -1,0 +1,74 @@
+:root {
+  --viewport-bg: #0b0e16;
+  --viewport-glow: #161d31;
+  --frame-border: #2c3654;
+  --frame-inner: #080a10;
+  --frame-shadow: rgba(0, 0, 0, 0.55);
+  --viewport-pad: clamp(10px, 2.5vmin, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--viewport-bg);
+}
+
+body {
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--viewport-glow) 0%,
+    var(--viewport-bg) 72%
+  );
+  color: #f4f7ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Single-screen centered container that fits any viewport without scrolling */
+.stage-viewport {
+  width: 100vw;
+  height: 100dvh;
+  padding: var(--viewport-pad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive 16:9 wrapper constrained by both viewport width and height */
+.canvas-frame {
+  width: min(
+    100%,
+    calc((100dvh - (var(--viewport-pad) * 2)) * 16 / 9)
+  );
+  background-color: var(--frame-inner);
+  border: 2px solid var(--frame-border);
+  border-radius: 4px;
+  box-shadow:
+    0 18px 48px var(--frame-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* Logical 512x288 buffer scales crisply while locking exact 16:9 ratio */
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
